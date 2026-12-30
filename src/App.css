@@ -1,0 +1,457 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.payloft-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 10% 20%, transparent 40%, rgba(20, 74, 93, 0.12) 41%, transparent 42%),
+    radial-gradient(ellipse at 90% 80%, transparent 40%, rgba(20, 74, 93, 0.12) 41%, transparent 42%),
+    #7da8b8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #172b3e;
+}
+
+.checkout-container {
+  width: 100%;
+  max-width: 1000px;
+  min-height: 820px;
+  display: grid;
+  grid-template-columns: 282px 1fr;
+  background: white;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* SIDEBAR */
+
+.payment-sidebar {
+  background: #ededed;
+  min-height: 100%;
+}
+
+.payloft-logo {
+  height: 130px;
+  background: white;
+  display: flex;
+  align-items: center;
+  padding: 15px 25px;
+}
+
+.payloft-logo img {
+  width: 175px;
+  height: auto;
+  object-fit: contain;
+}
+
+.payment-option-heading {
+  height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: #48596b;
+}
+
+.payment-option {
+  height: 170px;
+  background: black;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 30px;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+/* MAIN CONTENT */
+
+.checkout-main {
+  background: white;
+  min-width: 0;
+}
+
+.checkout-header {
+  min-height: 150px;
+  border-bottom: 1px solid #eeeeee;
+  padding: 20px 75px 20px 27px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  position: relative;
+}
+
+.checkout-header h3 {
+  font-size: 19px;
+  font-weight: 500;
+  margin: 0 0 10px;
+  color: #111;
+}
+
+.merchant-info p {
+  color: #80bfd2;
+  font-size: 15px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.order-summary {
+  min-width: 220px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  color: #8c9aaa;
+  font-size: 14px;
+  margin: 8px 0;
+}
+
+.summary-row span:last-child,
+.summary-row.total strong:last-child {
+  color: #80bfd2;
+  font-weight: 600;
+}
+
+.summary-row.total {
+  color: #172b3e;
+}
+
+.close-checkout {
+  position: absolute;
+  right: 24px;
+  top: 22px;
+  width: 39px;
+  height: 39px;
+  border: 1px solid #eeeeee;
+  background: white;
+  border-radius: 50%;
+  color: #96a3b1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+/* PAYMENT FORM */
+
+.payment-content {
+  padding: 37px 27px;
+  text-align: center;
+}
+
+.payment-content h2 {
+  font-size: 25px;
+  font-weight: 700;
+  margin: 0 0 34px;
+  color: #192d41;
+}
+
+.card-input-group {
+  border: 1px solid #e4e7ea;
+  border-radius: 12px;
+  height: 77px;
+  padding: 13px 21px;
+  text-align: left;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.card-input-group:focus-within {
+  border-color: #80bfd2;
+  box-shadow: 0 0 0 2px rgba(128, 191, 210, 0.12);
+}
+
+.card-input-group label {
+  color: #8998a9;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+
+.card-input-group input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 17px;
+  color: #263747;
+  background: transparent;
+}
+
+.card-input-group input::placeholder {
+  color: #c4ccd3;
+}
+
+.card-number-group {
+  height: 78px;
+  border-color: #333;
+  margin-bottom: 20px;
+}
+
+.card-number-field {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-brands {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.visa {
+  color: #1266a5;
+  font-size: 17px;
+  font-style: italic;
+}
+
+.verve {
+  color: #448e94;
+  font-size: 16px;
+}
+
+.africa {
+  color: #43a76e;
+  font-size: 11px;
+}
+
+.mastercard {
+  display: flex;
+  position: relative;
+  width: 28px;
+}
+
+.mastercard i {
+  height: 15px;
+  width: 15px;
+  border-radius: 50%;
+  background: #ed4248;
+}
+
+.mastercard i + i {
+  background: #f5a623;
+  margin-left: -6px;
+}
+
+/* CARD DETAILS */
+
+.card-details-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 26px;
+}
+
+.cvv-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cvv-label button {
+  border: none;
+  background: none;
+  color: #08a9d1;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* SAVE CARD */
+
+.save-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-align: left;
+  font-size: 14px;
+  color: #596675;
+  margin-bottom: 27px;
+  cursor: pointer;
+}
+
+.save-card input {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  border: 1px solid #d5dce0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.save-card input:checked {
+  background: #08a9d1;
+  border-color: #08a9d1;
+}
+
+.save-card input:checked::after {
+  content: "✓";
+  display: block;
+  color: white;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* PAY BUTTON */
+
+.pay-button {
+  width: 100%;
+  height: 70px;
+  border: none;
+  border-radius: 11px;
+  background: #000;
+  color: white;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.pay-button:hover {
+  background: #252525;
+}
+
+.pay-button:active {
+  transform: scale(0.99);
+}
+
+/* SECURITY */
+
+.secure-notice {
+  margin: 28px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  color: #929eac;
+  font-size: 13px;
+}
+
+.otp-notice {
+  max-width: 570px;
+  margin: 0 auto;
+  color: #111;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.powered-by {
+  width: fit-content;
+  margin: 43px auto 0;
+  padding: 10px 20px;
+  border: 1px solid #e8e8e8;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #728092;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .payloft-page {
+    padding: 0;
+    align-items: flex-start;
+  }
+
+  .checkout-container {
+    grid-template-columns: 1fr;
+    min-height: 100vh;
+  }
+
+  .payment-sidebar {
+    min-height: auto;
+  }
+
+  .payloft-logo {
+    height: 85px;
+  }
+
+  .payloft-logo img {
+    width: 135px;
+  }
+
+  .payment-option-heading {
+    height: 45px;
+  }
+
+  .payment-option {
+    height: 65px;
+    padding: 15px 25px;
+  }
+
+  .checkout-header {
+    padding: 20px;
+    flex-wrap: wrap;
+  }
+
+  .merchant-info p {
+    white-space: normal;
+  }
+
+  .payment-content {
+    padding: 30px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .checkout-header {
+    padding-right: 55px;
+  }
+
+  .checkout-header h3 {
+    font-size: 16px;
+  }
+
+  .merchant-info p {
+    font-size: 12px;
+  }
+
+  .order-summary {
+    width: 100%;
+  }
+
+  .payment-content h2 {
+    font-size: 20px;
+  }
+
+  .card-details-row {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .card-brands {
+    gap: 5px;
+  }
+
+  .card-number-group {
+    padding: 12px;
+  }
+
+  .card-input-group input {
+    font-size: 15px;
+  }
+
+  .otp-notice {
+    font-size: 13px;
+  }
+
+  .save-card {
+    font-size: 12px;
+  }
+}
