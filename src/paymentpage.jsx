@@ -167,7 +167,7 @@ export default function PaymentPage() {
                     <td>{total}</td>
                     <td>{paid ?? <>₦0 =&gt;<b>(0%)</b></>}</td>
                     <td><select><option>{balance}</option></select></td>
-                    <td><button className="ep-pay" onClick={() => navigate("/paymentinfo")}><CreditCard size={24} />Pay Now</button> -</td>
+                    <td><button className="ep-pay" onClick={() => navigate("/paymentpage")}><CreditCard size={24} />Pay Now</button> -</td>
                   </tr>
                 ))}
               </tbody>

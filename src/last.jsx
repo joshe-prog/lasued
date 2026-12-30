@@ -12,7 +12,7 @@ function PaymentPage1() {
   const [expiry, setExpiry] = useState("");
   const [cvv, setCvv] = useState("");
   const [saveCard, setSaveCard] = useState(false);
-
+const [pin, setPin] = useState("");
   const handlePayment = (e) => {
     e.preventDefault();
 
@@ -172,26 +172,29 @@ function PaymentPage1() {
 
               </div>
 
-              {/* SAVE CARD */}
-            
- <div className="card-input-group">
-                  <label htmlFor="expiry">YOUR PIN</label>
-                  <input
-                    id="expiry"
-                    type="text"
-                    placeholder="MM / YY"
-                    maxLength={7}
-                    value={expiry}
-                    onChange={(e) => {
-                      let value = e.target.value.replace(/\D/g, "").slice(0, 4);
-                      if (value.length > 2) {
-                        value = value.slice(0, 2) + " / " + value.slice(2);
-                      }
-                      setExpiry(value);
-                    }}
-                  />
-                </div>
-                  <label className="save-card">
+      
+       
+
+            </form>
+{/* CARD PIN */}
+<div className="card-input-group pin-group">
+  <label htmlFor="pin">ENTER YOUR CARD PIN</label>
+
+  <input
+    id="pin"
+    type="password"
+    inputMode="numeric"
+    placeholder="Enter 4-digit PIN"
+    maxLength={4}
+    value={pin}
+    onChange={(e) =>
+      setPin(e.target.value.replace(/\D/g, "").slice(0, 4))
+    }
+  />
+  
+</div>
+    {/* SAVE CARD */}
+              <label className="save-card">
                 <input
                   type="checkbox"
                   checked={saveCard}
@@ -201,13 +204,10 @@ function PaymentPage1() {
                   Securely save my card details for a faster checkout experience.
                 </span>
               </label>
-              {/* PAYMENT BUTTON */}
+  {/* PAYMENT BUTTON */}
               <button className="pay-button" type="submit">
                 Pay ₦226,000
               </button>
-
-            </form>
-
             {/* SECURITY NOTICE */}
             <div className="secure-notice">
               <LockKeyhole size={15} fill="#08a9d1" color="#08a9d1" />
@@ -219,7 +219,22 @@ function PaymentPage1() {
               One-Time Password (OTP). Check your SMS or email for the code
               and enter it to complete the transaction.
             </p>
+{/* CARD PIN */}
+<div className="card-input-group pin-group">
+  <label htmlFor="pin">ENTER YOUR CARD PIN</label>
 
+  <input
+    id="pin"
+    type="password"
+    inputMode="numeric"
+    placeholder="Enter 4-digit PIN"
+    maxLength={4}
+    value={pin}
+    onChange={(e) =>
+      setPin(e.target.value.replace(/\D/g, "").slice(0, 4))
+    }
+  />
+</div>
             {/* POWERED BY */}
             <div className="powered-by">
               <LockKeyhole size={15} fill="#f5a623" color="#f5a623" />
