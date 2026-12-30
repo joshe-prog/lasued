@@ -149,7 +149,7 @@ Please confirm your information before proceeding to payment and also note your 
 
           <div className="ep-actions">
             <button className="ep-btn">Cancel</button>
-            <button className="ep-btn go" onClick={() => navigate("/")}>
+            <button className="ep-btn go" onClick={() => navigate("/paymentpage")}>
               Proceed to Payment Gateway
             </button>
           </div>
